@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "f3164d78-f61e-4c14-bcc3-8277efcd275c",
+  "alias": "TeamPeopleWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": [
+    "SharePointWebPart",
+    "SharePointFullPage",
+    "TeamsPersonalApp",
+    "TeamsTab"
+  ],
+  "supportsThemeVariants": true,
+  "supportsFullBleed": false,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": {
+        "default": "Advanced",
+        "de-de": "Erweitert"
+      },
+      "title": {
+        "default": "Team news: joiners & birthdays",
+        "de-de": "Team: neue Mitarbeitende & Geburtstage"
+      },
+      "description": {
+        "default": "New joiners and upcoming birthdays from Entra ID",
+        "de-de": "Neue Mitarbeitende und anstehende Geburtstage aus Entra ID"
+      },
+      "officeFabricIconFontName": "People",
+      "properties": {
+        "title": "Team",
+        "boxed": true,
+        "source": "tenant",
+        "groupId": "",
+        "showNewJoiners": true,
+        "joinDateField": "employeeHireDate",
+        "newJoinerDays": 30,
+        "showUpcomingStarts": true,
+        "showBirthdays": true,
+        "birthdayDays": 7,
+        "maxUsers": 1000,
+        "maxItems": 5
+      }
+    }
+  ]
+}

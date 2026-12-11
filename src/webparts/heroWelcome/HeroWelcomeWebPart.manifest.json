@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "5499963b-c71c-46bb-b3f2-032fbc8df230",
+  "alias": "HeroWelcomeWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": [
+    "SharePointWebPart",
+    "SharePointFullPage",
+    "TeamsPersonalApp",
+    "TeamsTab"
+  ],
+  "supportsThemeVariants": true,
+  "supportsFullBleed": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": {
+        "default": "Advanced",
+        "de-de": "Erweitert"
+      },
+      "title": {
+        "default": "Welcome hero",
+        "de-de": "Begrüssung mit Suche"
+      },
+      "description": {
+        "default": "Personal greeting with search box and quick links",
+        "de-de": "Persönliche Begrüssung mit Suchfeld und Schnellzugriffen"
+      },
+      "officeFabricIconFontName": "Home",
+      "properties": {
+        "greeting": "",
+        "subtitle": "",
+        "showDate": true,
+        "showSearch": true,
+        "searchScope": "tenant",
+        "customSearchUrl": "",
+        "searchPlaceholder": "",
+        "links": "",
+        "heroStyle": "section"
+      }
+    }
+  ]
+}

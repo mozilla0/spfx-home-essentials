@@ -1,0 +1,172 @@
+openapi: 3.1.0
+info:
+  title: Timer API
+  version: 1.0.0
+  summary: Minimaler Vertrag, damit das Webpart «Zeiterfassung» Timer in einem beliebigen System starten und stoppen kann.
+  description: |
+    Jedes Zeiterfassungssystem, das diese fünf Endpunkte anbietet, lässt sich mit dem
+    SPFx-Webpart «Zeiterfassung» aus spfx-home-essentials verbinden.
+
+    **Benutzer:** Alle Endpunkte beziehen sich auf den angemeldeten Benutzer. Bei Entra-ID-Anmeldung
+    identifiziert das System ihn über den Token (Claim `oid`, ersatzweise `preferred_username`/`upn`).
+
+    **Zeiten:** ISO 8601 mit Zeitzone (z. B. `2026-12-11T08:15:00+01:00` oder `…Z`).
+    Dauer in ganzen Minuten.
+
+    **CORS:** Die API muss Anfragen vom SharePoint-Tenant erlauben
+    (`Access-Control-Allow-Origin: https://<tenant>.sharepoint.com`, Header `Authorization, Content-Type`).
+
+    **Konflikte:** Wird gestartet, während bereits ein Timer läuft, stoppt das System den laufenden
+    Timer und startet den neuen (empfohlen) – oder antwortet mit 409.
+  license:
+    name: MIT
+servers:
+  - url: https://zeit.example.ch/api
+security:
+  - entraId: []
+paths:
+  /v1/timer:
+    get:
+      operationId: getTimer
+      summary: Laufenden Timer und heutige Summe abfragen
+      responses:
+        '200':
+          description: Aktueller Zustand
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TimerState' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /v1/timer/start:
+    post:
+      operationId: startTimer
+      summary: Timer starten
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StartRequest' }
+      responses:
+        '200':
+          description: Timer läuft
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TimerState' }
+        '400': { description: Projekt oder Tätigkeit unbekannt bzw. nicht erlaubt }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { description: Es läuft bereits ein Timer (falls das System nicht automatisch umschaltet) }
+  /v1/timer/stop:
+    post:
+      operationId: stopTimer
+      summary: Laufenden Timer stoppen und als Eintrag speichern
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: Gestoppt; `running` ist danach null
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TimerState' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { description: Kein Timer aktiv }
+  /v1/projects:
+    get:
+      operationId: getProjects
+      summary: Projekte (und Tätigkeiten), auf die der Benutzer buchen darf
+      responses:
+        '200':
+          description: Liste, bereits sinnvoll sortiert
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Project' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /v1/entries:
+    get:
+      operationId: getEntries
+      summary: Erfasste Einträge eines Tages (optional, für die Liste im Webpart)
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema: { type: string, format: date, examples: ['2026-12-11'] }
+      responses:
+        '200':
+          description: Einträge, neueste zuerst
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Entry' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+components:
+  securitySchemes:
+    entraId:
+      type: oauth2
+      description: Delegierter Zugriff über die App-Registrierung der API (Scope `user_impersonation`).
+      flows:
+        implicit:
+          authorizationUrl: https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize
+          scopes:
+            user_impersonation: Zeiterfassung im Namen des Benutzers
+  responses:
+    Unauthorized:
+      description: Token fehlt/ungültig oder Benutzer im System nicht bekannt
+  schemas:
+    TimerState:
+      type: object
+      required: [running, todayMinutes]
+      properties:
+        running:
+          oneOf:
+            - $ref: '#/components/schemas/RunningTimer'
+            - type: 'null'
+        todayMinutes:
+          type: integer
+          minimum: 0
+          description: Summe der heute abgeschlossenen Einträge (ohne den laufenden Timer)
+    RunningTimer:
+      type: object
+      required: [id, startedAt, projectId, projectName]
+      properties:
+        id: { type: string }
+        startedAt: { type: string, format: date-time }
+        projectId: { type: string }
+        projectName: { type: string }
+        taskId: { type: string }
+        taskName: { type: string }
+        description: { type: string }
+    StartRequest:
+      type: object
+      required: [projectId]
+      properties:
+        projectId: { type: string }
+        taskId: { type: string }
+        description: { type: string, maxLength: 500 }
+    Project:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        customer: { type: string }
+        tasks:
+          type: array
+          items: { $ref: '#/components/schemas/Task' }
+    Task:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+    Entry:
+      type: object
+      required: [id, projectName, minutes]
+      properties:
+        id: { type: string }
+        projectName: { type: string }
+        taskName: { type: string }
+        description: { type: string }
+        minutes: { type: integer, minimum: 0 }

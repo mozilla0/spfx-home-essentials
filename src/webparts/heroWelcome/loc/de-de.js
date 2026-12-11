@@ -1,0 +1,33 @@
+define([], function () {
+  return {
+    PropertyPaneDescription: 'Persönliche Begrüssung mit Suche und Schnellzugriffen.',
+    GroupContent: 'Inhalt',
+    GroupSearch: 'Suche',
+    GroupLinks: 'Schnellzugriffe',
+    GreetingLabel: 'Eigene Begrüssung',
+    GreetingDescription: 'Leer lassen für «Guten Morgen/Tag/Abend, Vorname». Platzhalter: {firstName}',
+    SubtitleLabel: 'Untertitel',
+    ShowDateLabel: 'Datum anzeigen',
+    StyleLabel: 'Darstellung',
+    StyleSection: 'Transparent (Farbe des Abschnitts)',
+    StyleAccent: 'Akzentfläche (Theme-Farbe)',
+    StyleCard: 'Karte',
+    ShowSearchLabel: 'Suchfeld anzeigen',
+    SearchScopeLabel: 'Suchbereich',
+    ScopeTenant: 'Ganze Organisation',
+    ScopeSite: 'Diese Website',
+    ScopeCustom: 'Eigene Suchseite',
+    CustomSearchUrlLabel: 'URL der eigenen Suchseite',
+    CustomSearchUrlDescription: 'z. B. /sites/intranet/SitePages/Suche.aspx?q={query}',
+    SearchPlaceholderLabel: 'Platzhaltertext im Suchfeld',
+    SearchPlaceholderDefault: 'Personen, Dateien, Seiten und News suchen …',
+    SearchLabel: 'Suchbegriff',
+    SearchButton: 'Suchen',
+    LinksLabel: 'Links (einer pro Zeile)',
+    LinksDescription: 'Format: Titel | URL | Fluent-UI-Icon (optional), z. B. «Zeiterfassung | https://… | Clock». Höchstens 8 Links.',
+    LinksNavLabel: 'Schnellzugriffe',
+    GreetingMorning: 'Guten Morgen',
+    GreetingDay: 'Guten Tag',
+    GreetingEvening: 'Guten Abend'
+  };
+});

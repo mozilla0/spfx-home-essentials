@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "spfx-home-essentials-client-side-solution",
+    "id": "a5e10965-12a0-40fe-bac4-4ebedb18e25b",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Modern intranet home page web parts: welcome hero, my day, team news and time tracker."
+      },
+      "longDescription": {
+        "default": "Four theme-aware SharePoint Framework web parts for intranet home pages: a personal welcome hero with search and quick links, 'My day' with Outlook meetings and Planner/To Do tasks, team news with new joiners and birthdays from Entra ID, and a time tracker that connects to any backend implementing the open Timer API v1."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": [
+        "Productivity"
+      ]
+    },
+    "features": [
+      {
+        "title": "Home Essentials",
+        "description": "Web parts for intranet home pages.",
+        "id": "6e937743-f31c-4cbb-a031-de065814383a",
+        "version": "1.0.0.0"
+      }
+    ],
+    "webApiPermissionRequests": [
+      {
+        "resource": "Microsoft Graph",
+        "scope": "User.Read"
+      },
+      {
+        "resource": "Microsoft Graph",
+        "scope": "Calendars.Read"
+      },
+      {
+        "resource": "Microsoft Graph",
+        "scope": "Tasks.Read"
+      },
+      {
+        "resource": "Microsoft Graph",
+        "scope": "User.Read.All"
+      },
+      {
+        "resource": "Microsoft Graph",
+        "scope": "GroupMember.Read.All"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/spfx-home-essentials.sppkg"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "hero-welcome-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/heroWelcome/HeroWelcomeWebPart.js",
+          "manifest": "./src/webparts/heroWelcome/HeroWelcomeWebPart.manifest.json"
+        }
+      ]
+    },
+    "my-day-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/myDay/MyDayWebPart.js",
+          "manifest": "./src/webparts/myDay/MyDayWebPart.manifest.json"
+        }
+      ]
+    },
+    "team-people-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/teamPeople/TeamPeopleWebPart.js",
+          "manifest": "./src/webparts/teamPeople/TeamPeopleWebPart.manifest.json"
+        }
+      ]
+    },
+    "time-tracker-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/timeTracker/TimeTrackerWebPart.js",
+          "manifest": "./src/webparts/timeTracker/TimeTrackerWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "HeroWelcomeWebPartStrings": "lib/webparts/heroWelcome/loc/{locale}.js",
+    "MyDayWebPartStrings": "lib/webparts/myDay/loc/{locale}.js",
+    "TeamPeopleWebPartStrings": "lib/webparts/teamPeople/loc/{locale}.js",
+    "TimeTrackerWebPartStrings": "lib/webparts/timeTracker/loc/{locale}.js"
+  }
+}

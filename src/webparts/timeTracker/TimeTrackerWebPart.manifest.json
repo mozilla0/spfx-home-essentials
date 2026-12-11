@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "9557e3e4-be06-4be9-83cc-090cf4b9f853",
+  "alias": "TimeTrackerWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": [
+    "SharePointWebPart",
+    "SharePointFullPage",
+    "TeamsPersonalApp",
+    "TeamsTab"
+  ],
+  "supportsThemeVariants": true,
+  "supportsFullBleed": false,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": {
+        "default": "Advanced",
+        "de-de": "Erweitert"
+      },
+      "title": {
+        "default": "Time tracker",
+        "de-de": "Zeiterfassung"
+      },
+      "description": {
+        "default": "Start and stop a timer in your time tracking system (Timer API v1)",
+        "de-de": "Timer in der eigenen Zeiterfassung starten und stoppen (Timer-API v1)"
+      },
+      "officeFabricIconFontName": "Clock",
+      "properties": {
+        "title": "",
+        "boxed": true,
+        "apiUrl": "",
+        "authMode": "aad",
+        "resource": "",
+        "appName": "",
+        "appUrl": "",
+        "showEntries": true
+      }
+    }
+  ]
+}

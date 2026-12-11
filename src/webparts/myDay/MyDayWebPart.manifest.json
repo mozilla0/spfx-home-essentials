@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "f67ba747-8b49-498e-a539-f9228c0d9d8d",
+  "alias": "MyDayWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": [
+    "SharePointWebPart",
+    "SharePointFullPage",
+    "TeamsPersonalApp",
+    "TeamsTab"
+  ],
+  "supportsThemeVariants": true,
+  "supportsFullBleed": false,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": {
+        "default": "Advanced",
+        "de-de": "Erweitert"
+      },
+      "title": {
+        "default": "My day",
+        "de-de": "Mein Tag"
+      },
+      "description": {
+        "default": "Today's Outlook meetings and tasks from Planner and To Do",
+        "de-de": "Heutige Termine aus Outlook und Aufgaben aus Planner und To Do"
+      },
+      "officeFabricIconFontName": "CalendarDay",
+      "properties": {
+        "title": "",
+        "showCalendar": true,
+        "showTasks": true,
+        "includePlanner": true,
+        "includeTodo": true,
+        "daysAhead": 0,
+        "maxEvents": 6,
+        "maxTasks": 6,
+        "boxed": true
+      }
+    }
+  ]
+}

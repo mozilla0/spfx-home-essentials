@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "spfx-home-essentials",
+    "environment": "spo",
+    "useGulp": false,
+    "componentType": "webpart",
+    "template": "react",
+    "componentName": "TeamPeople",
+    "plusBeta": false,
+    "isCreatingSolution": false,
+    "nodeVersion": "22.23.5",
+    "sdksVersions": {},
+    "version": "1.24.2",
+    "libraryName": "spfx-home-essentials",
+    "libraryId": "a5e10965-12a0-40fe-bac4-4ebedb18e25b",
+    "packageManager": "npm",
+    "solutionShortDescription": "spfx-home-essentials description",
+    "skipFeatureDeployment": true
+  }
+}

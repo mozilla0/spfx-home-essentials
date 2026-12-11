@@ -1,0 +1,70 @@
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px 32px;
+}
+
+.column {
+  min-width: 0;
+}
+
+.subTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--hx-text, #242424);
+}
+
+.time {
+  flex: none;
+  width: 52px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hx-subtext, #616161);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  flex: none;
+  width: 3px;
+  align-self: stretch;
+  min-height: 32px;
+  border-radius: 2px;
+  background: var(--hx-accent, #0f6cbd);
+}
+
+.bar_free,
+.bar_workingElsewhere {
+  background: var(--hx-border, #c8c8c8);
+}
+
+.bar_tentative {
+  background: repeating-linear-gradient(
+    180deg,
+    var(--hx-accent, #0f6cbd) 0 4px,
+    transparent 4px 7px
+  );
+}
+
+.bar_oof {
+  background: #8764b8;
+}
+
+.past {
+  opacity: 0.6;
+}
+
+.taskIcon {
+  flex: none;
+  font-size: 18px;
+  color: var(--hx-subtext, #616161);
+}
+
+.important {
+  color: #c50f1f;
+}
+
+.overdue {
+  color: var(--hx-error, #a4262c);
+  font-weight: 600;
+}

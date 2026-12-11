@@ -1,0 +1,33 @@
+define([], function () {
+  return {
+    PropertyPaneDescription: 'Personal greeting with search and quick links.',
+    GroupContent: 'Content',
+    GroupSearch: 'Search',
+    GroupLinks: 'Quick links',
+    GreetingLabel: 'Custom greeting',
+    GreetingDescription: 'Leave empty for "Good morning/afternoon/evening, first name". Placeholder: {firstName}',
+    SubtitleLabel: 'Subtitle',
+    ShowDateLabel: 'Show date',
+    StyleLabel: 'Appearance',
+    StyleSection: 'Transparent (section colour)',
+    StyleAccent: 'Accent area (theme colour)',
+    StyleCard: 'Card',
+    ShowSearchLabel: 'Show search box',
+    SearchScopeLabel: 'Search scope',
+    ScopeTenant: 'Whole organisation',
+    ScopeSite: 'This site',
+    ScopeCustom: 'Custom search page',
+    CustomSearchUrlLabel: 'Custom search page URL',
+    CustomSearchUrlDescription: 'e.g. /sites/intranet/SitePages/Search.aspx?q={query}',
+    SearchPlaceholderLabel: 'Search box placeholder',
+    SearchPlaceholderDefault: 'Search people, files, pages and news …',
+    SearchLabel: 'Search term',
+    SearchButton: 'Search',
+    LinksLabel: 'Links (one per line)',
+    LinksDescription: 'Format: Title | URL | Fluent UI icon (optional), e.g. "Timesheet | https://… | Clock". Up to 8 links.',
+    LinksNavLabel: 'Quick links',
+    GreetingMorning: 'Good morning',
+    GreetingDay: 'Good afternoon',
+    GreetingEvening: 'Good evening'
+  };
+});
