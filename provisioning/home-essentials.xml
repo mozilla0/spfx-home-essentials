@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Home Essentials – Intranet-Startseite
+  Erzeugt Startseite (Begrüssung, News, Zeiterfassung, Mein Tag, Zuletzt verwendet, Wissen, Team),
+  globale Navigation (Mega-Menü), Header, Fusszeile und die Zielseiten der Navigation.
+  Voraussetzung: Lösung spfx-home-essentials im App-Katalog bereitgestellt.
+  Anwenden: scripts/Invoke-HomeEssentialsTemplate.ps1 (siehe README).
+  Bestehende Seiten der Navigation werden nicht überschrieben (Overwrite=false), die Startseite schon.
+-->
+<pnp:Provisioning xmlns:pnp="http://schemas.dev.office.com/PnP/2022/09/ProvisioningSchema">
+  <pnp:Preferences Generator="spfx-home-essentials">
+    <pnp:Parameters>
+      <pnp:Parameter Key="HomePageName">Home.aspx</pnp:Parameter>
+      <pnp:Parameter Key="HomePageTitle">Start</pnp:Parameter>
+      <pnp:Parameter Key="FooterName">Intranet</pnp:Parameter>
+      <pnp:Parameter Key="HeroLinks">Zeiterfassung | https://time.example.com | Clock\nMicrosoft 365 | https://www.microsoft365.com | OfficeLogo</pnp:Parameter>
+      <pnp:Parameter Key="TimeAppName">Zeiterfassung</pnp:Parameter>
+      <pnp:Parameter Key="TimeAppUrl">https://time.example.com</pnp:Parameter>
+      <pnp:Parameter Key="TimeApiUrl"></pnp:Parameter>
+      <pnp:Parameter Key="TimeApiResource"></pnp:Parameter>
+    </pnp:Parameters>
+  </pnp:Preferences>
+  <pnp:Templates ID="HOME-ESSENTIALS-CONTAINER">
+    <pnp:ProvisioningTemplate ID="HOME-ESSENTIALS" Version="1.0" DisplayName="Home Essentials – Intranet-Startseite" Scope="RootSite">
+      <pnp:WebSettings WelcomePage="SitePages/{parameter:HomePageName}" QuickLaunchEnabled="false" CommentsOnSitePagesDisabled="true" />
+      <pnp:Navigation AddNewPagesToNavigation="false" CreateFriendlyUrlsForNewPages="false">
+        <pnp:GlobalNavigation NavigationType="Structural">
+          <pnp:StructuralNavigation RemoveExistingNodes="true">
+          <pnp:NavigationNode Title="Start" Url="{site}" IsExternal="false" />
+          <pnp:NavigationNode Title="News" Url="{site}/SitePages/News.aspx" IsExternal="false" />
+          <pnp:NavigationNode Title="Wissen" Url="{site}/SitePages/Wissen.aspx" IsExternal="false">
+            <pnp:NavigationNode Title="Handbuch" Url="{site}/SitePages/Handbuch.aspx" IsExternal="false" />
+            <pnp:NavigationNode Title="Vorlagen" Url="{site}/SitePages/Vorlagen.aspx" IsExternal="false" />
+          </pnp:NavigationNode>
+          <pnp:NavigationNode Title="Team" Url="{site}/SitePages/Team.aspx" IsExternal="false" />
+          <pnp:NavigationNode Title="Tools" Url="http://linkless.header/" IsExternal="false">
+            <pnp:NavigationNode Title="{parameter:TimeAppName}" Url="{parameter:TimeAppUrl}" IsExternal="true" />
+            <pnp:NavigationNode Title="Microsoft 365" Url="https://www.microsoft365.com/" IsExternal="true" />
+          </pnp:NavigationNode>
+          </pnp:StructuralNavigation>
+        </pnp:GlobalNavigation>
+      </pnp:Navigation>
+      <pnp:ClientSidePages>
+      <pnp:ClientSidePage PageName="{parameter:HomePageName}" Title="{parameter:HomePageTitle}" Layout="Home" Overwrite="true" Publish="true" EnableComments="false" PromoteAsNewsArticle="false">
+        <pnp:Sections>
+        <pnp:Section Order="1" Type="OneColumn" BackgroundEmphasis="Strong">
+          <pnp:Controls>
+            <pnp:CanvasControl WebPartType="Custom" ControlId="5499963b-c71c-46bb-b3f2-032fbc8df230" Order="1" Column="1" JsonControlData='{"id": "5499963b-c71c-46bb-b3f2-032fbc8df230", "instanceId": "7ee479cf-1bfd-509e-b491-d78444f4014b", "title": "Begrüssung mit Suche", "description": "", "dataVersion": "1.0", "properties": {"greeting": "", "subtitle": "", "showDate": true, "showSearch": true, "searchScope": "tenant", "customSearchUrl": "", "searchPlaceholder": "", "links": "{parameter:HeroLinks}", "heroStyle": "section"}}' />
+          </pnp:Controls>
+        </pnp:Section>
+        <pnp:Section Order="2" Type="TwoColumnLeft">
+          <pnp:Controls>
+            <pnp:CanvasControl WebPartType="News" Order="1" Column="1" JsonControlData='{"properties": {"title": "News", "layoutId": "FeaturedNews", "showChrome": true, "renderItemsSliderValue": 4}}' />
+            <pnp:CanvasControl WebPartType="Custom" ControlId="9557e3e4-be06-4be9-83cc-090cf4b9f853" Order="1" Column="2" JsonControlData='{"id": "9557e3e4-be06-4be9-83cc-090cf4b9f853", "instanceId": "b3104ba1-13fa-595e-baa5-cc81f58b28e9", "title": "Zeiterfassung", "description": "", "dataVersion": "1.0", "properties": {"title": "Zeiterfassung", "boxed": true, "apiUrl": "{parameter:TimeApiUrl}", "authMode": "aad", "resource": "{parameter:TimeApiResource}", "appName": "{parameter:TimeAppName}", "appUrl": "{parameter:TimeAppUrl}", "showEntries": true}}' />
+            <pnp:CanvasControl WebPartType="Custom" ControlId="f67ba747-8b49-498e-a539-f9228c0d9d8d" Order="2" Column="2" JsonControlData='{"id": "f67ba747-8b49-498e-a539-f9228c0d9d8d", "instanceId": "54f681de-13bd-5ae8-a000-55e3055368e4", "title": "Mein Tag", "description": "", "dataVersion": "1.0", "properties": {"title": "Mein Tag", "showCalendar": true, "showTasks": true, "includePlanner": true, "includeTodo": true, "daysAhead": 0, "maxEvents": 6, "maxTasks": 6, "boxed": true}}' />
+          </pnp:Controls>
+        </pnp:Section>
+        <pnp:Section Order="3" Type="ThreeColumn">
+          <pnp:Controls>
+            <pnp:CanvasControl WebPartType="MyDocuments" Order="1" Column="1" JsonControlData='{"properties": {"title": "Zuletzt verwendet"}}' />
+            <pnp:CanvasControl WebPartType="ContentRollup" Order="1" Column="2" JsonControlData='{"properties": {"title": "Wissen &amp; Seiten"}}' />
+            <pnp:CanvasControl WebPartType="Custom" ControlId="f3164d78-f61e-4c14-bcc3-8277efcd275c" Order="1" Column="3" JsonControlData='{"id": "f3164d78-f61e-4c14-bcc3-8277efcd275c", "instanceId": "4fbc1b8d-617c-5998-bf22-acd84a683e2c", "title": "Team", "description": "", "dataVersion": "1.0", "properties": {"title": "Team", "boxed": true, "source": "tenant", "groupId": "", "showNewJoiners": true, "joinDateField": "employeeHireDate", "newJoinerDays": 30, "showUpcomingStarts": true, "showBirthdays": true, "birthdayDays": 7, "maxUsers": 1000, "maxItems": 5}}' />
+          </pnp:Controls>
+        </pnp:Section>
+        </pnp:Sections>
+      </pnp:ClientSidePage>
+      <pnp:ClientSidePage PageName="News.aspx" Title="News" Layout="Article" Overwrite="false" Publish="true" EnableComments="false" PromoteAsNewsArticle="false">
+        <pnp:Sections>
+        <pnp:Section Order="1" Type="OneColumn">
+          <pnp:Controls>
+            <pnp:CanvasControl WebPartType="News" Order="1" Column="1" JsonControlData='{"properties": {"title": "Alle News", "layoutId": "NewsFeed", "showChrome": true, "renderItemsSliderValue": 20}}' />
+          </pnp:Controls>
+        </pnp:Section>
+        </pnp:Sections>
+      </pnp:ClientSidePage>
+      <pnp:ClientSidePage PageName="Wissen.aspx" Title="Wissen" Layout="Article" Overwrite="false" Publish="true" EnableComments="false" PromoteAsNewsArticle="false">
+        <pnp:Sections>
+        <pnp:Section Order="1" Type="OneColumn">
+          <pnp:Controls>
+            <pnp:CanvasControl WebPartType="Text" Order="1" Column="1" JsonControlData='{"properties": {}}' />
+          </pnp:Controls>
+        </pnp:Section>
+        </pnp:Sections>
+      </pnp:ClientSidePage>
+      <pnp:ClientSidePage PageName="Handbuch.aspx" Title="Handbuch" Layout="Article" Overwrite="false" Publish="true" EnableComments="false" PromoteAsNewsArticle="false">
+        <pnp:Sections>
+        <pnp:Section Order="1" Type="OneColumn">
+          <pnp:Controls>
+            <pnp:CanvasControl WebPartType="Text" Order="1" Column="1" JsonControlData='{"properties": {}}' />
+          </pnp:Controls>
+        </pnp:Section>
+        </pnp:Sections>
+      </pnp:ClientSidePage>
+      <pnp:ClientSidePage PageName="Vorlagen.aspx" Title="Vorlagen" Layout="Article" Overwrite="false" Publish="true" EnableComments="false" PromoteAsNewsArticle="false">
+        <pnp:Sections>
+        <pnp:Section Order="1" Type="OneColumn">
+          <pnp:Controls>
+            <pnp:CanvasControl WebPartType="Text" Order="1" Column="1" JsonControlData='{"properties": {}}' />
+          </pnp:Controls>
+        </pnp:Section>
+        </pnp:Sections>
+      </pnp:ClientSidePage>
+      <pnp:ClientSidePage PageName="Team.aspx" Title="Team" Layout="Article" Overwrite="false" Publish="true" EnableComments="false" PromoteAsNewsArticle="false">
+        <pnp:Sections>
+        <pnp:Section Order="1" Type="OneColumn">
+          <pnp:Controls>
+            <pnp:CanvasControl WebPartType="Text" Order="1" Column="1" JsonControlData='{"properties": {}}' />
+          </pnp:Controls>
+        </pnp:Section>
+        </pnp:Sections>
+      </pnp:ClientSidePage>
+      </pnp:ClientSidePages>
+      <pnp:Header Layout="Compact" MenuStyle="MegaMenu" BackgroundEmphasis="Strong" ShowSiteTitle="true" ShowSiteNavigation="true" />
+      <pnp:Footer Enabled="true" Layout="Simple" BackgroundEmphasis="Strong" Name="{parameter:FooterName}" DisplayName="{parameter:FooterName}" RemoveExistingNodes="true"></pnp:Footer>
+    </pnp:ProvisioningTemplate>
+  </pnp:Templates>
+</pnp:Provisioning>

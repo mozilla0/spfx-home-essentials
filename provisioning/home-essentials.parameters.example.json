@@ -1,0 +1,10 @@
+{
+  "HomePageName": "Home.aspx",
+  "HomePageTitle": "Start",
+  "FooterName": "Intranet",
+  "HeroLinks": "Zeiterfassung | https://time.example.com | Clock\\nMicrosoft 365 | https://www.microsoft365.com | OfficeLogo",
+  "TimeAppName": "Zeiterfassung",
+  "TimeAppUrl": "https://time.example.com",
+  "TimeApiUrl": "",
+  "TimeApiResource": ""
+}

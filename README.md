@@ -50,6 +50,49 @@ Get-PnPTenantServicePrincipalPermissionRequests |
 
 Alle Abfragen laufen delegiert: Jede Person sieht nur, was sie in Microsoft 365 ohnehin sehen darf.
 
+## Startseite per PnP-Template einrichten
+
+`provisioning/home-essentials.xml` richtet eine komplette Startseite ein (geprüft gegen das
+PnP-Provisioning-Schema 2022/09):
+
+- **Startseite** (Layout «Home»): Begrüssung mit Suche in einem betonten Abschnitt; darunter News
+  (2/3) neben Zeiterfassung und Mein Tag (1/3); darunter «Zuletzt verwendet», «Hervorgehobener Inhalt»
+  und Team
+- **Globale Navigation** als Mega-Menü (bestehende Knoten werden ersetzt), Zielseiten werden angelegt,
+  falls sie fehlen (bestehende bleiben unverändert)
+- **Header** kompakt und betont, **Fusszeile** einfach, Seitenkommentare aus
+
+Anwenden mit Sicherung des Ist-Zustands (Navigation, Startseite, Web-Einstellungen als PnP-Template und CSV):
+
+```powershell
+# Probelauf: Anmeldung, Prüfung, Sicherung – keine Änderungen
+./scripts/Invoke-HomeEssentialsTemplate.ps1 -SiteUrl https://<tenant>.sharepoint.com/sites/intranet `
+  -ClientId <App-ID> -ParameterFile ./provisioning/home-essentials.parameters.example.json -WhatIf
+
+# Ausführen, optional mit Tenant-Theme
+./scripts/Invoke-HomeEssentialsTemplate.ps1 -SiteUrl https://<tenant>.sharepoint.com/sites/intranet `
+  -ClientId <App-ID> -ParameterFile ./meine-parameter.json -ThemeName 'Mein Theme'
+```
+
+| Parameter | Bedeutung |
+|---|---|
+| `HomePageName`, `HomePageTitle` | Dateiname und Titel der Startseite (wird überschrieben) |
+| `HeroLinks` | Schnellzugriffe, Zeilen mit `\n` getrennt: `Titel \| URL \| Icon` |
+| `TimeAppName`, `TimeAppUrl` | Name und Adresse der Zeiterfassung (Link und Navigation) |
+| `TimeApiUrl`, `TimeApiResource` | Timer-API und Anwendungs-ID-URI; leer = Demo-Modus |
+| `FooterName` | Name in der Fusszeile |
+
+Werte dürfen keine Anführungszeichen enthalten, da sie in die JSON-Konfiguration der Webparts eingesetzt
+werden. «Zuletzt verwendet» und «Hervorgehobener Inhalt» kommen mit Standardeinstellungen; Filter und
+Quellen danach im Eigenschaftenbereich wählen. Die Abschnitte lassen sich in SharePoint jederzeit in
+flexible Abschnitte umwandeln.
+
+Rückgängig machen: `Invoke-PnPSiteTemplate -Path ./backup/ist-zustand-<Zeitstempel>.xml`.
+
+Für das Script wird eine App-Registrierung für PnP.PowerShell benötigt (delegiert: SharePoint
+`AllSites.FullControl`, bzw. bei Zertifikatsanmeldung Anwendungsberechtigung `Sites.FullControl.All`
+oder `Sites.Selected` mit Vollzugriff auf die Intranet-Site). Ausführende Person: Site-Besitzer.
+
 ## Hinweise zu den Webparts
 
 ### Begrüssung mit Suche
